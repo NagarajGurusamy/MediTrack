@@ -9,12 +9,38 @@ export default function Login() {
   const [id, setId] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('');
+  const [error, setError] = useState('');
 
-  const roles = ['FDA', 'Manufacturer', 'Distributor', 'Pharmacy', 'Patient'];
+  // ✅ Predefined credentials for each role
+  const credentials = {
+    Manufacture: { id: 'MANUFACTURE', password: 'MANUFACTURE' },
+    Testing: { id: 'TESTING', password: 'TESTING' },
+    Shipping: { id: 'SHIPPING', password: 'SHIPPING' },
+    Delivery: { id: 'DELIVERY', password: 'DELIVERY' },
+    Patient: { id: 'PATIENT', password: 'PATIENT' }, // ✅ Patient added
+  };
+
+  const roles = Object.keys(credentials);
 
   const handleLogin = () => {
-    // Add login validation here if needed
-    navigate('/batch-management');
+    if (!role) {
+      setError('Please select a role.');
+      return;
+    }
+
+    const user = credentials[role];
+    if (user && user.id === id && user.password === password) {
+      setError('');
+
+      // ✅ Navigate based on selected role
+      if (role === 'Manufacture') navigate('/batch-management');
+      else if (role === 'Testing') navigate('/testing');
+      else if (role === 'Shipping') navigate('/shipping');
+      else if (role === 'Delivery') navigate('/delivery');
+      else if (role === 'Patient') navigate('/patient-tracking'); // ✅ Patient page
+    } else {
+      setError('Invalid ID or Password');
+    }
   };
 
   return (
@@ -81,6 +107,13 @@ export default function Login() {
                 </MenuItem>
               ))}
             </TextField>
+
+            {error && (
+              <Typography color="error" sx={{ mt: 1, textAlign: 'center' }}>
+                {error}
+              </Typography>
+            )}
+
             <Button fullWidth variant="contained" sx={{ mt: 2 }} onClick={handleLogin}>
               Sign In
             </Button>

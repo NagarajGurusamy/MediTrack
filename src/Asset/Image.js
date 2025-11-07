@@ -1,9 +1,6 @@
-// src/Image.js
-// Asset/Image.js
-import Background from './Bacground.jpg';
-
+// src/Asset/Image.js
 const Images = {
-  Background,
+  Background: require('./Background.jpg'),
 };
 
 export default Images;
